@@ -1,0 +1,18 @@
+CREATE TABLE `personal` (
+  `dni` varchar(20) NOT NULL,
+  `nombre` varchar(100) NOT NULL,
+  `edad` int(11) NOT NULL,
+  PRIMARY KEY (`dni`)
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+
+-- test.archivos definition
+
+CREATE TABLE `archivos` (
+  `ID` int(11) NOT NULL AUTO_INCREMENT,
+  `NombreArchivo` varchar(255) NOT NULL,
+  `RutaArchivo` varchar(512) NOT NULL,
+  `DNI_Personal` varchar(20) DEFAULT NULL,
+  PRIMARY KEY (`ID`),
+  KEY `DNI_Personal` (`DNI_Personal`),
+  CONSTRAINT `archivos_ibfk_1` FOREIGN KEY (`DNI_Personal`) REFERENCES `personal` (`dni`)
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
